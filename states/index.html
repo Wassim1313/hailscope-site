@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>US Hail Alley State Rankings (2016–2026 NOAA Archive) | HailScope</title>
+  <meta name="description" content="Compare all US states by verified 10-year NOAA hail strikes, 2-inch+ giant hailstorms, and peak hailstone size.">
+  <link rel="canonical" href="https://hailscope-site.pages.dev/states/">
+  <meta property="og:title" content="US Hail Alley State Rankings (2016–2026 NOAA Archive) | HailScope">
+  <meta property="og:description" content="Compare all US states by verified 10-year NOAA hail strikes, 2-inch+ giant hailstorms, and peak hailstone size.">
+  <meta property="og:image" content="https://hailscope-site.pages.dev/app/assets/og_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/app/assets/favicon.png">
+  <style>
+:root{--bg:#070B14;--card:#0F172A;--card2:#16223A;--border:rgba(148,178,218,.16);--text:#F4F7FC;--text2:#C2D0E4;--muted:#8496B0;--magenta:#E82A78;--gold:#FFC43D;--cyan:#38BDF8;--green:#30D158}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 440px at 50% -120px,rgba(232,42,120,.16),transparent 65%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+a{color:var(--cyan);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(7,11,20,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#fff;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14.5px;font-weight:700}
+.links a{color:var(--text2)} .links a:hover{color:#fff;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--magenta),#FF5E3A);color:#fff!important;padding:10px 18px;border-radius:12px;font-weight:800;font-size:14.5px;border:0;cursor:pointer;text-decoration:none!important;box-shadow:0 8px 24px rgba(232,42,120,.3)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#F59E0B);color:#080D18!important;box-shadow:0 8px 24px rgba(255,196,61,.28)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none}
+.hero{padding:52px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:30px 0}}
+.pill{display:inline-block;background:rgba(232,42,120,.18);border:1px solid rgba(232,42,120,.45);color:#FF82B6;font-size:12px;font-weight:800;letter-spacing:.05em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+h1{margin:0 0 14px;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.03em}
+h1 span{color:var(--gold)}
+.lede{font-size:18px;color:var(--text2);max-width:56ch;margin:0 0 22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+@media(max-width:720px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:28px;font-weight:900;color:var(--gold);line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.card{background:linear-gradient(155deg,rgba(22,34,58,.9),rgba(12,20,36,.95));border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.city-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.city-card:hover{border-color:var(--gold);text-decoration:none}
+.city-card h3{margin:0;font-size:17px;color:#fff}
+.city-card .meta{font-size:13px;color:var(--text2)}
+.city-card .tag{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(232,42,120,.2);color:#FF82B6}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+@media(max-width:820px){.pricing{grid-template-columns:1fr}}
+.price-box{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.price-box.hot{border-color:var(--gold);background:linear-gradient(160deg,rgba(46,24,48,.8),rgba(15,23,42,.95))}
+.price-num{font-size:34px;font-weight:900;color:var(--gold)} .price-num small{font-size:14px;color:var(--text2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.app-embed{border-radius:20px;overflow:hidden;border:2px solid rgba(56,189,248,.35);box-shadow:0 24px 60px rgba(0,0,0,.6);height:640px;background:#080D18}
+.app-embed iframe{width:100%;height:100%;border:0}
+footer{margin-top:52px;padding:28px 0 42px;border-top:1px solid var(--border);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+</style>
+  <script src="https://hailscope-api-924108254821.europe-west1.run.app/sa.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/app/assets/logo_192.png" alt="HailScope">HailScope</a>
+    <nav class="links">
+      <a href="/app/">Live Radar App</a>
+      <a href="/cities/">US Hail Cities</a>
+      <a href="/states/">50-State Index</a>
+      <a href="/storms/">2024–2026 Swaths</a>
+      <a href="/#pricing">Pricing</a>
+      <a class="btn" href="/app/">Scan My Roof Free →</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap"><h1>US States Ranked by Verified Hailstorms (2016–2026)</h1><div class='card'><table><thead><tr><th>State</th><th>10-Yr Strikes</th><th>2024–26</th><th>2.0"+ Giant</th><th>Peak Size</th><th>Latest</th></tr></thead><tbody><tr><td><a href='/states/tx/'><strong>Texas (TX)</strong></a></td><td>13,819</td><td>3,938</td><td>2,156</td><td><strong>7.02"</strong></td><td>2026-12-05</td></tr><tr><td><a href='/states/ks/'><strong>Kansas (KS)</strong></a></td><td>8,305</td><td>2,260</td><td>942</td><td><strong>5.0"</strong></td><td>2026-11-02</td></tr><tr><td><a href='/states/ne/'><strong>Nebraska (NE)</strong></a></td><td>6,040</td><td>1,661</td><td>793</td><td><strong>6.0"</strong></td><td>2026-09-28</td></tr><tr><td><a href='/states/ok/'><strong>Oklahoma (OK)</strong></a></td><td>6,013</td><td>2,205</td><td>775</td><td><strong>6.0"</strong></td><td>2026-12-06</td></tr><tr><td><a href='/states/co/'><strong>Colorado (CO)</strong></a></td><td>4,901</td><td>1,317</td><td>660</td><td><strong>5.25"</strong></td><td>2026-09-22</td></tr><tr><td><a href='/states/sd/'><strong>South Dakota (SD)</strong></a></td><td>4,754</td><td>1,123</td><td>493</td><td><strong>4.5"</strong></td><td>2026-10-09</td></tr><tr><td><a href='/states/mo/'><strong>Missouri (MO)</strong></a></td><td>4,710</td><td>1,756</td><td>505</td><td><strong>5.0"</strong></td><td>2026-12-06</td></tr><tr><td><a href='/states/mn/'><strong>Minnesota (MN)</strong></a></td><td>4,345</td><td>1,100</td><td>420</td><td><strong>6.0"</strong></td><td>2026-10-28</td></tr><tr><td><a href='/states/ia/'><strong>Iowa (IA)</strong></a></td><td>3,974</td><td>1,263</td><td>338</td><td><strong>4.5"</strong></td><td>2026-11-11</td></tr><tr><td><a href='/states/il/'><strong>Illinois (IL)</strong></a></td><td>3,558</td><td>1,385</td><td>302</td><td><strong>6.1"</strong></td><td>2026-12-06</td></tr><tr><td><a href='/states/wi/'><strong>Wisconsin (WI)</strong></a></td><td>2,844</td><td>1,052</td><td>244</td><td><strong>4.5"</strong></td><td>2026-09-04</td></tr><tr><td><a href='/states/nd/'><strong>North Dakota (ND)</strong></a></td><td>2,637</td><td>556</td><td>276</td><td><strong>4.5"</strong></td><td>2026-09-23</td></tr><tr><td><a href='/states/ar/'><strong>Arkansas (AR)</strong></a></td><td>2,221</td><td>616</td><td>243</td><td><strong>5.0"</strong></td><td>2026-11-22</td></tr><tr><td><a href='/states/mt/'><strong>Montana (MT)</strong></a></td><td>1,957</td><td>395</td><td>203</td><td><strong>4.0"</strong></td><td>2026-09-14</td></tr><tr><td><a href='/states/oh/'><strong>Ohio (OH)</strong></a></td><td>1,885</td><td>675</td><td>73</td><td><strong>3.5"</strong></td><td>2026-09-03</td></tr><tr><td><a href='/states/in/'><strong>Indiana (IN)</strong></a></td><td>1,767</td><td>597</td><td>125</td><td><strong>4.0"</strong></td><td>2026-11-11</td></tr><tr><td><a href='/states/wy/'><strong>Wyoming (WY)</strong></a></td><td>1,711</td><td>267</td><td>150</td><td><strong>4.5"</strong></td><td>2026-09-06</td></tr><tr><td><a href='/states/tn/'><strong>Tennessee (TN)</strong></a></td><td>1,639</td><td>605</td><td>82</td><td><strong>4.0"</strong></td><td>2026-09-21</td></tr><tr><td><a href='/states/nc/'><strong>North Carolina (NC)</strong></a></td><td>1,534</td><td>312</td><td>65</td><td><strong>4.5"</strong></td><td>2026-09-11</td></tr><tr><td><a href='/states/nm/'><strong>New Mexico (NM)</strong></a></td><td>1,486</td><td>333</td><td>130</td><td><strong>4.0"</strong></td><td>2026-10-26</td></tr><tr><td><a href='/states/ms/'><strong>Mississippi (MS)</strong></a></td><td>1,441</td><td>372</td><td>101</td><td><strong>4.88"</strong></td><td>2026-12-06</td></tr><tr><td><a href='/states/pa/'><strong>Pennsylvania (PA)</strong></a></td><td>1,419</td><td>453</td><td>47</td><td><strong>4.0"</strong></td><td>2026-11-12</td></tr><tr><td><a href='/states/ky/'><strong>Kentucky (KY)</strong></a></td><td>1,380</td><td>433</td><td>90</td><td><strong>4.5"</strong></td><td>2026-11-12</td></tr><tr><td><a href='/states/al/'><strong>Alabama (AL)</strong></a></td><td>1,357</td><td>385</td><td>131</td><td><strong>5.38"</strong></td><td>2026-09-21</td></tr><tr><td><a href='/states/va/'><strong>Virginia (VA)</strong></a></td><td>1,290</td><td>259</td><td>63</td><td><strong>4.75"</strong></td><td>2026-09-21</td></tr><tr><td><a href='/states/la/'><strong>Louisiana (LA)</strong></a></td><td>1,204</td><td>319</td><td>86</td><td><strong>4.0"</strong></td><td>2026-09-22</td></tr><tr><td><a href='/states/ga/'><strong>Georgia (GA)</strong></a></td><td>1,149</td><td>273</td><td>39</td><td><strong>4.0"</strong></td><td>2026-09-21</td></tr><tr><td><a href='/states/mi/'><strong>Michigan (MI)</strong></a></td><td>1,057</td><td>380</td><td>83</td><td><strong>4.0"</strong></td><td>2026-09-03</td></tr><tr><td><a href='/states/sc/'><strong>South Carolina (SC)</strong></a></td><td>974</td><td>215</td><td>37</td><td><strong>3.0"</strong></td><td>2026-12-10</td></tr><tr><td><a href='/states/fl/'><strong>Florida (FL)</strong></a></td><td>954</td><td>214</td><td>42</td><td><strong>3.0"</strong></td><td>2026-11-18</td></tr><tr><td><a href='/states/ny/'><strong>New York (NY)</strong></a></td><td>857</td><td>225</td><td>41</td><td><strong>3.0"</strong></td><td>2026-10-08</td></tr><tr><td><a href='/states/wv/'><strong>West Virginia (WV)</strong></a></td><td>767</td><td>218</td><td>36</td><td><strong>4.25"</strong></td><td>2026-09-21</td></tr><tr><td><a href='/states/az/'><strong>Arizona (AZ)</strong></a></td><td>440</td><td>179</td><td>14</td><td><strong>3.0"</strong></td><td>2026-10-22</td></tr><tr><td><a href='/states/md/'><strong>Maryland (MD)</strong></a></td><td>406</td><td>84</td><td>22</td><td><strong>4.0"</strong></td><td>2026-11-12</td></tr><tr><td><a href='/states/nj/'><strong>New Jersey (NJ)</strong></a></td><td>396</td><td>54</td><td>6</td><td><strong>2.5"</strong></td><td>2026-11-12</td></tr><tr><td><a href='/states/nh/'><strong>New Hampshire (NH)</strong></a></td><td>291</td><td>98</td><td>3</td><td><strong>2.0"</strong></td><td>2026-08-08</td></tr><tr><td><a href='/states/id/'><strong>Idaho (ID)</strong></a></td><td>259</td><td>81</td><td>8</td><td><strong>2.75"</strong></td><td>2026-09-18</td></tr><tr><td><a href='/states/ma/'><strong>Massachusetts (MA)</strong></a></td><td>257</td><td>52</td><td>3</td><td><strong>2.0"</strong></td><td>2026-08-13</td></tr><tr><td><a href='/states/me/'><strong>Maine (ME)</strong></a></td><td>197</td><td>24</td><td>3</td><td><strong>2.5"</strong></td><td>2026-08-13</td></tr><tr><td><a href='/states/ut/'><strong>Utah (UT)</strong></a></td><td>194</td><td>84</td><td>2</td><td><strong>2.0"</strong></td><td>2026-10-21</td></tr><tr><td><a href='/states/or/'><strong>Oregon (OR)</strong></a></td><td>149</td><td>21</td><td>7</td><td><strong>2.5"</strong></td><td>2026-08-15</td></tr><tr><td><a href='/states/ca/'><strong>California (CA)</strong></a></td><td>142</td><td>35</td><td>4</td><td><strong>3.0"</strong></td><td>2026-11-19</td></tr><tr><td><a href='/states/ct/'><strong>Connecticut (CT)</strong></a></td><td>109</td><td>33</td><td>3</td><td><strong>3.0"</strong></td><td>2026-08-27</td></tr><tr><td><a href='/states/vt/'><strong>Vermont (VT)</strong></a></td><td>101</td><td>27</td><td>0</td><td><strong>1.75"</strong></td><td>2026-08-13</td></tr><tr><td><a href='/states/nv/'><strong>Nevada (NV)</strong></a></td><td>66</td><td>21</td><td>2</td><td><strong>2.75"</strong></td><td>2026-10-30</td></tr><tr><td><a href='/states/wa/'><strong>Washington (WA)</strong></a></td><td>58</td><td>6</td><td>2</td><td><strong>2.75"</strong></td><td>2026-08-23</td></tr><tr><td><a href='/states/de/'><strong>Delaware (DE)</strong></a></td><td>53</td><td>6</td><td>2</td><td><strong>2.25"</strong></td><td>2026-11-12</td></tr><tr><td><a href='/states/ri/'><strong>Rhode Island (RI)</strong></a></td><td>24</td><td>9</td><td>0</td><td><strong>1.75"</strong></td><td>2025-07-03</td></tr><tr><td><a href='/states/dc/'><strong>District of Columbia (DC)</strong></a></td><td>19</td><td>1</td><td>0</td><td><strong>1.75"</strong></td><td>2024-04-15</td></tr></tbody></table></div></main>
+<footer class="wrap">
+  <div><strong>HailScope</strong> by Atlas Labs · Official NOAA SPC &amp; NWS Hail Archive (2016–2026) · <a href="mailto:hello@atlaslabs.app">hello@atlaslabs.app</a></div>
+  <div style="display:flex;gap:16px">
+    <a href="/app/privacy.html">Privacy</a>
+    <a href="/app/terms.html">Terms</a>
+    <a href="/app/refund.html">Refunds (Paddle)</a>
+    <a href="/sitemap.xml">Sitemap</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080D18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>HailScope — Live US Hail Map, 10-Year Roof History &amp; Radar Alerts</title>
+  <meta name="description" content="Check if hail hit your roof or car. Live NOAA/NEXRAD hail radar, 10-year verified US storm history by address, 12-month insurance claim countdown &amp; roofer swath intel.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-row">
+        <img class="brand-icon" src="assets/logo_192.png" alt="HailScope">
+        <div>
+          <div class="brand-name">HailScope <span class="live-dot" title="NOAA Live Feed"></span></div>
+          <div class="brand-sub">NOAA 10-Yr Hail X-Ray · Live Radar</div>
+        </div>
+      </div>
+      <button id="btn-header-pro" class="pro-btn" type="button">★ Go Pro</button>
+    </header>
+
+    <!-- Main Scrollable Views -->
+    <main class="views">
+      <!-- ==================== TAB 1: LIVE RADAR & SWATH MAP ==================== -->
+      <section id="view-map" class="view active" aria-label="Live Hail Radar Map">
+        <div class="map-wrap">
+          <div id="hail-map"></div>
+
+          <!-- Floating Search + Filter Bar -->
+          <div class="map-overlay-top">
+            <form id="map-search-form" class="search-pill">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="map-search-input" type="search" placeholder="Search US address, ZIP, or city (e.g. Plano 75024)..." autocomplete="off">
+              <button type="submit" class="go-chip">Scan</button>
+            </form>
+            <div class="layer-chips">
+              <button class="chip active" data-layer="radar" type="button">Live Radar</button>
+              <button class="chip active" data-layer="outlook" type="button">SPC Hail Risk</button>
+              <button class="chip active" data-layer="cities" type="button">10-Yr Hotspots</button>
+              <button class="chip" data-layer="sat" type="button">Satellite</button>
+              <button class="chip chip-gps" id="btn-gps" type="button">◎ Near Me</button>
+            </div>
+          </div>
+
+          <!-- Storm Selector Drawer Bottom -->
+          <div class="map-overlay-bot">
+            <div class="storm-strip-head">
+              <span class="badge-live" id="map-status-badge">LIVE NOAA RADAR</span>
+              <span class="storm-meta" id="map-meta-count">90,000+ verified US strikes</span>
+            </div>
+            <div class="storm-scroller" id="map-storm-chips"></div>
+            <div class="hail-legend">
+              <span>Hail Size:</span>
+              <i style="background:#38BDF8"></i>1.0" Quarter
+              <i style="background:#FFC43D"></i>1.75" Golf
+              <i style="background:#FF7A2F"></i>2.5" Tennis
+              <i style="background:#E82A78"></i>3.0"+ Baseball
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ADDRESS ROOF & CAR X-RAY ==================== -->
+      <section id="view-xray" class="view" aria-label="Address Hail X-Ray">
+        <div class="pad">
+          <div class="hero-card">
+            <div class="eyebrow">OFFICIAL NOAA SPC + NWS ARCHIVE (2016–2026)</div>
+            <h1>Did Hail Hit Your Roof or Car?</h1>
+            <p class="muted">Enter any US street address, ZIP code, or city for a forensic 10-year verified hail strike log, damage estimate &amp; 12-month insurance filing countdown.</p>
+
+            <form id="xray-form" class="xray-search">
+              <input id="xray-input" type="search" placeholder="e.g. 75024 · Plano, TX · Denver, CO" autocomplete="off">
+              <button type="submit" class="btn-primary">Run X-Ray</button>
+            </form>
+
+            <div class="radius-row">
+              <span class="lbl">Radius:</span>
+              <button class="rchip" data-rad="3" type="button">3 mi</button>
+              <button class="rchip" data-rad="5" type="button">5 mi</button>
+              <button class="rchip active" data-rad="10" type="button">10 mi</button>
+              <button class="rchip" data-rad="20" type="button">20 mi</button>
+            </div>
+
+            <div class="preset-row" id="xray-presets"></div>
+          </div>
+
+          <!-- Dynamic X-Ray Result Container -->
+          <div id="xray-loading" class="loading-box hidden">
+            <div class="spinner"></div>
+            <span>Scanning 10-year NOAA verified hail swaths…</span>
+          </div>
+
+          <div id="xray-result" class="xray-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: LIVE ALERTS & CAR SAVER ==================== -->
+      <section id="view-alerts" class="view" aria-label="Live Alerts and Saved Addresses">
+        <div class="pad">
+          <div class="sec-head">
+            <div>
+              <div class="eyebrow">CAR-SAVER WATCHLIST &amp; LIVE NWS</div>
+              <h2>Live Storm Alerts</h2>
+            </div>
+            <button id="btn-refresh-alerts" class="btn-ghost" type="button">↻ Refresh</button>
+          </div>
+
+          <!-- Saved Addresses -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Saved Properties &amp; Garage Watch</h3>
+              <span class="pill-soft" id="saved-count-pill">0 saved</span>
+            </div>
+            <p class="small muted">Save your Home, Work, or Rental addresses for 1-tap hail checks when storms roll in.</p>
+            <div id="saved-list" class="saved-list"></div>
+          </div>
+
+          <!-- Live 72h Hail Reports -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Verified US Hail Reports (Last 72h)</h3>
+              <span class="badge-live" id="live-hail-count">LIVE</span>
+            </div>
+            <div id="live-hail-list" class="event-list"></div>
+          </div>
+
+          <!-- Active NWS Severe Warnings -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Active NOAA NWS Severe Alerts</h3>
+              <span class="pill-soft" id="nws-alert-count">Loading…</span>
+            </div>
+            <div id="nws-alert-list" class="alert-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ROOFER & PDR CONTRACTOR PRO ==================== -->
+      <section id="view-pro" class="view" aria-label="Roofer and PDR Contractor Pro">
+        <div class="pad">
+          <div class="hero-card pro-hero">
+            <div class="eyebrow gold">ROOFER · PDR AUTO DENT · ADJUSTER PRO</div>
+            <h2>Hail Swath Canvassing Intel</h2>
+            <p class="muted">Stop paying $1,500/yr for bloated hail software. Pinpoint the biggest 2024–2026 hail days, exposed roof counts &amp; target metros in seconds.</p>
+            <div class="state-select-row">
+              <label for="pro-state-sel">Target State:</label>
+              <select id="pro-state-sel"></select>
+              <button id="btn-export-csv" class="btn-gold" type="button">⬇ Export CSV</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="pro-kpis"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Top Recent Storm Days (1.5"+ Hail)</h3>
+              <span class="pill-soft">NOAA Verified</span>
+            </div>
+            <div id="pro-storm-days" class="pro-table"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Highest-Opportunity Metros in State</h3>
+              <span class="pill-soft">10-Mi Roof Estimate</span>
+            </div>
+            <div id="pro-state-cities" class="pro-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PLANS, SOURCES & SETTINGS ==================== -->
+      <section id="view-account" class="view" aria-label="Pro Plans and Data Sources">
+        <div class="pad">
+          <div class="hero-card">
+            <div class="eyebrow">HAILSCOPE MEMBERSHIP</div>
+            <h2 id="acct-status-title">Free Tier Active</h2>
+            <p class="muted" id="acct-status-sub">Includes live US radar, 120 city profiles, live NWS alerts, and 2 free deep address X-Rays.</p>
+            <div class="acct-actions">
+              <button id="btn-acct-upgrade" class="btn-primary" type="button">Unlock HailScope Pro</button>
+              <button id="btn-acct-restore" class="btn-ghost" type="button">Restore Purchases</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Official US Federal Data Sources</h3>
+            <ul class="source-list">
+              <li><strong>NOAA Storm Prediction Center (SPC):</strong> Official US verified hailstorm database (2016–2025) &amp; live Day 1–3 Hail Outlooks.</li>
+              <li><strong>NOAA NWS / Iowa Environmental Mesonet (IEM):</strong> Live 2026 verified Local Storm Reports (LSR) &amp; real-time CONUS NEXRAD Doppler Radar tiles.</li>
+              <li><strong>National Weather Service (api.weather.gov):</strong> Real-time severe thunderstorm, hail, and tornado watches &amp; warnings.</li>
+              <li><strong>US Census Bureau Geocoder &amp; OpenStreetMap:</strong> Exact US street-level coordinate resolution.</li>
+              <li><strong>IBHS Asphalt Shingle &amp; Auto Thresholds:</strong> Damage probabilities calibrated to peer-reviewed impact diameter standards (1.0" cosmetic, 1.5"+ shingle bruising, 1.75"+ functional hail damage).</li>
+            </ul>
+            <p class="small muted">Disclaimer: HailScope provides meteorological verification and historical estimates for informational use. Always confirm physical roof or vehicle damage with a licensed inspector or your insurer.</p>
+          </div>
+
+          <div class="card legal-card">
+            <h3>Legal &amp; Support</h3>
+            <div class="legal-links">
+              <a href="privacy.html">Privacy Policy</a>
+              <a href="terms.html">Terms of Service</a>
+              <a href="refund.html">Refund &amp; Billing Policy</a>
+              <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+              <a href="mailto:hello@atlaslabs.app">Support: hello@atlaslabs.app</a>
+            </div>
+            <div class="small muted" style="margin-top:10px">Atlas Labs · HailScope v1.0 · Zero account required</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tabbar" aria-label="Primary Navigation">
+      <button class="tab active" data-tab="map" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>
+        <span>Radar</span>
+      </button>
+      <button class="tab" data-tab="xray" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.2"/></svg>
+        <span>Roof X-Ray</span>
+      </button>
+      <button class="tab" data-tab="alerts" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5m0 3h.01"/></svg>
+        <span>Alerts</span>
+      </button>
+      <button class="tab" data-tab="pro" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M4 15l4-5 4 3 4-6 4 4"/></svg>
+        <span>Roofer Pro</span>
+      </button>
+      <button class="tab" data-tab="account" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+        <span>Pro</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== PAYWALL MODAL (Apple 3.1.2 + Web Paddle) ==================== -->
+  <div id="paywall-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Upgrade to HailScope Pro">
+    <div class="modal-sheet">
+      <button class="modal-close" id="paywall-close" type="button" aria-label="Close">✕</button>
+      <div class="pw-head">
+        <img src="assets/logo_192.png" alt="HailScope" class="pw-logo">
+        <div class="eyebrow gold">UNLOCK FULL HAIL INTELLIGENCE</div>
+        <h2>HailScope Pro</h2>
+        <p class="muted small">Unlimited address scans, Official NOAA Insurance Proof Cards, Roofer Swath CSV Exports &amp; priority storm watch.</p>
+      </div>
+
+      <ul class="pw-perks">
+        <li>✓ Unlimited US Address 10-Year Hail X-Ray Scans</li>
+        <li>✓ 1-Tap Official NOAA Hail Verification Card &amp; Adjuster PDF</li>
+        <li>✓ 12-Month Insurance Claim Filing Window Calculator</li>
+        <li>✓ Roofer &amp; PDR Canvassing Leaderboard + Exposed Roof Counts</li>
+        <li>✓ Zero Ads · Works Across All 50 States</li>
+      </ul>
+
+      <div class="plan-cards" id="pw-plans">
+        <button class="plan-card selected" data-plan="yearly" type="button">
+          <span class="plan-tag">BEST VALUE · SAVE 67%</span>
+          <div class="plan-row">
+            <div>
+              <div class="plan-name">Homeowner Shield Annual</div>
+              <div class="plan-sub">Unlimited roof &amp; car checks · $1.67/mo</div>
+            </div>
+            <div class="plan-price" data-price-key="yearly">$19.99<small>/yr</small></div>
+          </div>
+        </button>
+
+        <button class="plan-card" data-plan="monthly" type="button">
+          <div class="plan-row">
+            <div>
+              <div class="plan-name">Storm Season Monthly</div>
+              <div class="plan-sub">Cancel anytime · Full consumer access</div>
+            </div>
+            <div class="plan-price" data-price-key="monthly">$4.99<small>/mo</small></div>
+          </div>
+        </button>
+
+        <button class="plan-card" data-plan="contractor" type="button">
+          <span class="plan-tag pro">ROOFER / PDR · 10× CHEAPER</span>
+          <div class="plan-row">
+            <div>
+              <div class="plan-name">Contractor Pro Annual</div>
+              <div class="plan-sub">Unlimited swaths, roof counts &amp; CSV exports</div>
+            </div>
+            <div class="plan-price" data-price-key="contractor">$179.99<small>/yr</small></div>
+          </div>
+        </button>
+      </div>
+
+      <button id="pw-buy-btn" class="btn-primary btn-full" type="button">Continue with Selected Plan</button>
+      <button id="pw-ad-btn" class="btn-ghost btn-full hidden" type="button">Watch 1 Short Video · Unlock 15 Min Free</button>
+
+      <div class="pw-foot">
+        <button id="pw-restore-btn" class="link-btn" type="button">Restore Purchases</button>
+        <span>·</span>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms (EULA)</a>
+        <span>·</span>
+        <a href="privacy.html">Privacy</a>
+        <span>·</span>
+        <a href="refund.html">Refunds</a>
+      </div>
+      <p class="pw-fineprint" id="pw-fineprint">
+        Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in iPhone Settings → Apple Account → Subscriptions. On web, payments are securely processed by Paddle.com, our Merchant of Record.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== CERTIFICATE CARD PREVIEW MODAL ==================== -->
+  <div id="cert-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="NOAA Hail Verification Certificate">
+    <div class="modal-sheet cert-sheet">
+      <button class="modal-close" id="cert-close" type="button" aria-label="Close">✕</button>
+      <h3>Official NOAA Hail Verification Card</h3>
+      <p class="small muted">Share directly with your insurer, roofing inspector, or save to Photos (1080×1920 HD).</p>
+      <div class="cert-preview-wrap">
+        <canvas id="cert-canvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="cert-actions">
+        <button id="cert-share-btn" class="btn-primary" type="button">Share / Save PNG</button>
+        <button id="cert-print-btn" class="btn-ghost" type="button">Print Adjuster PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data/hail_bundle.js"></script>
+  <script src="api.js"></script>
+  <script src="cert_card.js"></script>
+  <script src="paddle_web.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

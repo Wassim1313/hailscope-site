@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Biggest US Hailstorms of 2024–2026 (NOAA Swath Archive) | HailScope</title>
+  <meta name="description" content="Track the largest US hailstorm outbreaks of 2024, 2025, and 2026 with verified NOAA strike counts, peak diameters, and estimated exposed roofs.">
+  <link rel="canonical" href="https://hailscope-site.pages.dev/storms/">
+  <meta property="og:title" content="Biggest US Hailstorms of 2024–2026 (NOAA Swath Archive) | HailScope">
+  <meta property="og:description" content="Track the largest US hailstorm outbreaks of 2024, 2025, and 2026 with verified NOAA strike counts, peak diameters, and estimated exposed roofs.">
+  <meta property="og:image" content="https://hailscope-site.pages.dev/app/assets/og_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/app/assets/favicon.png">
+  <style>
+:root{--bg:#070B14;--card:#0F172A;--card2:#16223A;--border:rgba(148,178,218,.16);--text:#F4F7FC;--text2:#C2D0E4;--muted:#8496B0;--magenta:#E82A78;--gold:#FFC43D;--cyan:#38BDF8;--green:#30D158}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 440px at 50% -120px,rgba(232,42,120,.16),transparent 65%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+a{color:var(--cyan);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(7,11,20,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#fff;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14.5px;font-weight:700}
+.links a{color:var(--text2)} .links a:hover{color:#fff;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--magenta),#FF5E3A);color:#fff!important;padding:10px 18px;border-radius:12px;font-weight:800;font-size:14.5px;border:0;cursor:pointer;text-decoration:none!important;box-shadow:0 8px 24px rgba(232,42,120,.3)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#F59E0B);color:#080D18!important;box-shadow:0 8px 24px rgba(255,196,61,.28)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none}
+.hero{padding:52px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:30px 0}}
+.pill{display:inline-block;background:rgba(232,42,120,.18);border:1px solid rgba(232,42,120,.45);color:#FF82B6;font-size:12px;font-weight:800;letter-spacing:.05em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+h1{margin:0 0 14px;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.03em}
+h1 span{color:var(--gold)}
+.lede{font-size:18px;color:var(--text2);max-width:56ch;margin:0 0 22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+@media(max-width:720px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:28px;font-weight:900;color:var(--gold);line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.card{background:linear-gradient(155deg,rgba(22,34,58,.9),rgba(12,20,36,.95));border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.city-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.city-card:hover{border-color:var(--gold);text-decoration:none}
+.city-card h3{margin:0;font-size:17px;color:#fff}
+.city-card .meta{font-size:13px;color:var(--text2)}
+.city-card .tag{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(232,42,120,.2);color:#FF82B6}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+@media(max-width:820px){.pricing{grid-template-columns:1fr}}
+.price-box{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.price-box.hot{border-color:var(--gold);background:linear-gradient(160deg,rgba(46,24,48,.8),rgba(15,23,42,.95))}
+.price-num{font-size:34px;font-weight:900;color:var(--gold)} .price-num small{font-size:14px;color:var(--text2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.app-embed{border-radius:20px;overflow:hidden;border:2px solid rgba(56,189,248,.35);box-shadow:0 24px 60px rgba(0,0,0,.6);height:640px;background:#080D18}
+.app-embed iframe{width:100%;height:100%;border:0}
+footer{margin-top:52px;padding:28px 0 42px;border-top:1px solid var(--border);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+</style>
+  <script src="https://hailscope-api-924108254821.europe-west1.run.app/sa.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/app/assets/logo_192.png" alt="HailScope">HailScope</a>
+    <nav class="links">
+      <a href="/app/">Live Radar App</a>
+      <a href="/cities/">US Hail Cities</a>
+      <a href="/states/">50-State Index</a>
+      <a href="/storms/">2024–2026 Swaths</a>
+      <a href="/#pricing">Pricing</a>
+      <a class="btn" href="/app/">Scan My Roof Free →</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap"><h1>Major US Hailstorm Outbreaks (2024–2026)</h1><p class='lede'>Top multi-state severe hail outbreaks indexed directly from official NOAA SPC &amp; NWS archives.</p><div class='card'><table><thead><tr><th>Storm Date</th><th>Hardest Hit</th><th>Reports</th><th>Golf-Ball+</th><th>Peak Size</th><th>Est. Exposed Roofs</th></tr></thead><tbody><tr><td><strong>2025-05-16</strong></td><td>Missouri (+7 states)</td><td>435</td><td>169</td><td><strong style='color:#FFC43D'>4.5"</strong></td><td>~182,700 roofs</td></tr><tr><td><strong>2026-04-28</strong></td><td>Missouri (+7 states)</td><td>349</td><td>148</td><td><strong style='color:#FFC43D'>4.75"</strong></td><td>~146,580 roofs</td></tr><tr><td><strong>2024-03-14</strong></td><td>Oklahoma (+7 states)</td><td>342</td><td>113</td><td><strong style='color:#FFC43D'>6.0"</strong></td><td>~143,640 roofs</td></tr><tr><td><strong>2024-05-08</strong></td><td>Missouri (+7 states)</td><td>333</td><td>113</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~139,860 roofs</td></tr><tr><td><strong>2026-04-27</strong></td><td>Missouri (+7 states)</td><td>328</td><td>88</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~137,760 roofs</td></tr><tr><td><strong>2026-04-14</strong></td><td>Wisconsin (+7 states)</td><td>315</td><td>106</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~132,300 roofs</td></tr><tr><td><strong>2026-04-17</strong></td><td>Missouri (+7 states)</td><td>304</td><td>65</td><td><strong style='color:#FFC43D'>3.25"</strong></td><td>~127,680 roofs</td></tr><tr><td><strong>2025-05-19</strong></td><td>Oklahoma (+7 states)</td><td>287</td><td>67</td><td><strong style='color:#FFC43D'>4.5"</strong></td><td>~120,540 roofs</td></tr><tr><td><strong>2025-04-02</strong></td><td>Ohio (+7 states)</td><td>266</td><td>50</td><td><strong style='color:#FFC43D'>2.75"</strong></td><td>~111,720 roofs</td></tr><tr><td><strong>2026-04-15</strong></td><td>Iowa (+7 states)</td><td>254</td><td>71</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~106,680 roofs</td></tr><tr><td><strong>2024-05-26</strong></td><td>Missouri (+7 states)</td><td>253</td><td>93</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~106,260 roofs</td></tr><tr><td><strong>2026-03-11</strong></td><td>Oklahoma (+7 states)</td><td>245</td><td>46</td><td><strong style='color:#FFC43D'>4.5"</strong></td><td>~102,900 roofs</td></tr><tr><td><strong>2025-03-14</strong></td><td>Missouri (+7 states)</td><td>239</td><td>26</td><td><strong style='color:#FFC43D'>2.75"</strong></td><td>~100,380 roofs</td></tr><tr><td><strong>2025-05-15</strong></td><td>Wisconsin (+7 states)</td><td>238</td><td>62</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~99,960 roofs</td></tr><tr><td><strong>2025-05-08</strong></td><td>Kentucky (+7 states)</td><td>230</td><td>53</td><td><strong style='color:#FFC43D'>3.0"</strong></td><td>~96,600 roofs</td></tr><tr><td><strong>2025-05-02</strong></td><td>Ohio (+7 states)</td><td>229</td><td>17</td><td><strong style='color:#FFC43D'>2.75"</strong></td><td>~96,180 roofs</td></tr><tr><td><strong>2026-04-26</strong></td><td>Texas (+7 states)</td><td>221</td><td>80</td><td><strong style='color:#FFC43D'>4.5"</strong></td><td>~92,820 roofs</td></tr><tr><td><strong>2025-03-30</strong></td><td>Missouri (+7 states)</td><td>220</td><td>56</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~92,400 roofs</td></tr><tr><td><strong>2026-03-10</strong></td><td>Illinois (+7 states)</td><td>218</td><td>110</td><td><strong style='color:#FFC43D'>6.1"</strong></td><td>~91,560 roofs</td></tr><tr><td><strong>2025-05-18</strong></td><td>Oklahoma (+7 states)</td><td>205</td><td>62</td><td><strong style='color:#FFC43D'>4.5"</strong></td><td>~86,100 roofs</td></tr><tr><td><strong>2024-05-09</strong></td><td>Texas (+7 states)</td><td>187</td><td>81</td><td><strong style='color:#FFC43D'>6.12"</strong></td><td>~78,540 roofs</td></tr><tr><td><strong>2026-05-17</strong></td><td>Nebraska (+7 states)</td><td>174</td><td>54</td><td><strong style='color:#FFC43D'>3.5"</strong></td><td>~73,080 roofs</td></tr><tr><td><strong>2024-05-27</strong></td><td>Texas (+7 states)</td><td>170</td><td>31</td><td><strong style='color:#FFC43D'>3.25"</strong></td><td>~71,400 roofs</td></tr><tr><td><strong>2024-05-22</strong></td><td>Texas (+7 states)</td><td>165</td><td>27</td><td><strong style='color:#FFC43D'>3.0"</strong></td><td>~69,300 roofs</td></tr><tr><td><strong>2024-06-25</strong></td><td>Nebraska (+7 states)</td><td>161</td><td>51</td><td><strong style='color:#FFC43D'>4.5"</strong></td><td>~67,620 roofs</td></tr><tr><td><strong>2024-04-27</strong></td><td>Texas (+7 states)</td><td>160</td><td>22</td><td><strong style='color:#FFC43D'>3.0"</strong></td><td>~67,200 roofs</td></tr><tr><td><strong>2024-05-21</strong></td><td>Oklahoma (+7 states)</td><td>158</td><td>43</td><td><strong style='color:#FFC43D'>3.0"</strong></td><td>~66,360 roofs</td></tr><tr><td><strong>2024-05-07</strong></td><td>Indiana (+7 states)</td><td>157</td><td>33</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~65,940 roofs</td></tr><tr><td><strong>2024-05-30</strong></td><td>Colorado (+4 states)</td><td>154</td><td>50</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~64,680 roofs</td></tr><tr><td><strong>2025-03-15</strong></td><td>Texas (+7 states)</td><td>153</td><td>32</td><td><strong style='color:#FFC43D'>2.75"</strong></td><td>~64,260 roofs</td></tr><tr><td><strong>2024-05-19</strong></td><td>Kansas (+7 states)</td><td>153</td><td>34</td><td><strong style='color:#FFC43D'>3.0"</strong></td><td>~64,260 roofs</td></tr><tr><td><strong>2025-05-20</strong></td><td>Tennessee (+7 states)</td><td>152</td><td>46</td><td><strong style='color:#FFC43D'>3.75"</strong></td><td>~63,840 roofs</td></tr><tr><td><strong>2025-04-18</strong></td><td>Wisconsin (+6 states)</td><td>152</td><td>44</td><td><strong style='color:#FFC43D'>2.75"</strong></td><td>~63,840 roofs</td></tr><tr><td><strong>2024-04-30</strong></td><td>Iowa (+6 states)</td><td>152</td><td>39</td><td><strong style='color:#FFC43D'>4.4"</strong></td><td>~63,840 roofs</td></tr><tr><td><strong>2025-04-10</strong></td><td>Tennessee (+7 states)</td><td>149</td><td>33</td><td><strong style='color:#FFC43D'>2.5"</strong></td><td>~62,580 roofs</td></tr><tr><td><strong>2025-06-08</strong></td><td>Texas (+7 states)</td><td>145</td><td>50</td><td><strong style='color:#FFC43D'>4.25"</strong></td><td>~60,900 roofs</td></tr><tr><td><strong>2024-05-25</strong></td><td>Oklahoma (+7 states)</td><td>145</td><td>52</td><td><strong style='color:#FFC43D'>3.5"</strong></td><td>~60,900 roofs</td></tr><tr><td><strong>2025-04-28</strong></td><td>Oklahoma (+7 states)</td><td>144</td><td>21</td><td><strong style='color:#FFC43D'>3.0"</strong></td><td>~60,480 roofs</td></tr><tr><td><strong>2024-05-24</strong></td><td>Iowa (+7 states)</td><td>144</td><td>26</td><td><strong style='color:#FFC43D'>4.0"</strong></td><td>~60,480 roofs</td></tr><tr><td><strong>2024-05-28</strong></td><td>Texas (+7 states)</td><td>143</td><td>48</td><td><strong style='color:#FFC43D'>5.0"</strong></td><td>~60,060 roofs</td></tr></tbody></table></div><a class='btn' href='/app/'>Inspect All Swaths on Interactive Radar →</a></main>
+<footer class="wrap">
+  <div><strong>HailScope</strong> by Atlas Labs · Official NOAA SPC &amp; NWS Hail Archive (2016–2026) · <a href="mailto:hello@atlaslabs.app">hello@atlaslabs.app</a></div>
+  <div style="display:flex;gap:16px">
+    <a href="/app/privacy.html">Privacy</a>
+    <a href="/app/terms.html">Terms</a>
+    <a href="/app/refund.html">Refunds (Paddle)</a>
+    <a href="/sitemap.xml">Sitemap</a>
+  </div>
+</footer>
+</body>
+</html>
